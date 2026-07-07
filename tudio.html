@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAFAF8;--ink:#0A0A0A;--accent:#FF4D2E;--muted:rgba(10,10,10,.55);--faint:rgba(10,10,10,.34);--hair:rgba(10,10,10,.12);}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+a{color:var(--ink);}
+a:hover{color:var(--accent);}
+::selection{background:#FF4D2E;color:#FAFAF8;}
+</style>
+</helmet>
+<div style="font-family:'Space Grotesk','Noto Sans SC',system-ui,sans-serif; background:var(--paper); color:var(--ink); overflow-x:clip;">
+
+  <nav data-screen-label="Nav" style="position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; height:60px; padding:0 clamp(20px,4vw,48px); background:color-mix(in oklab, var(--paper) 85%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--hair); box-sizing:border-box;">
+    <a href="#top" style="font-weight:700; font-size:16px; letter-spacing:.08em; text-decoration:none; display:flex; align-items:center; gap:10px;">
+      <span style="width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block;"></span>
+      真探堡健
+    </a>
+    <div style="display:flex; gap:clamp(16px,3vw,40px); font-size:13px; letter-spacing:.05em;">
+      <a href="#map" style="text-decoration:none; color:var(--muted);">足迹地图</a>
+      <a href="#content" style="text-decoration:none; color:var(--muted);">内容</a>
+      <a href="#fitx" style="text-decoration:none; color:var(--muted);">FitX</a>
+      <a href="#about" style="text-decoration:none; color:var(--muted);">关于</a>
+    </div>
+  </nav>
+
+  <header id="top" data-screen-label="Hero" style="min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; padding:120px clamp(20px,4vw,48px) 0; box-sizing:border-box;">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:clamp(24px,4vh,44px);">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:12px; letter-spacing:.22em; color:var(--muted); text-transform:uppercase; display:flex; align-items:center; gap:14px;">
+        <span style="width:36px; height:1px; background:var(--accent); display:inline-block;"></span>
+        <span>Independent Fitness Investigations · Est. 2022</span>
+      </div>
+      <h1 style="margin:0; font-family:'Noto Sans SC',sans-serif; font-weight:900; font-size:clamp(72px,15.5vw,224px); line-height:1.04; letter-spacing:.015em;">真探堡健</h1>
+      <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:14px clamp(24px,4vw,56px);">
+        <p style="margin:0; font-size:clamp(22px,3vw,36px); font-weight:700; letter-spacing:.02em;">用事实说话，只做真实测评</p>
+        <p style="margin:0; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:13px; letter-spacing:.14em; color:var(--muted); text-transform:uppercase;">KEEP REAL.</p>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--hair); display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin-top:clamp(32px,6vh,72px);">
+      <div style="padding:26px clamp(0px,2vw,28px) 34px;">
+        <div style="font-weight:700; font-size:clamp(28px,3.6vw,46px); line-height:1;">20,000,000<span style="color:var(--accent);">+</span></div>
+        <div style="margin-top:10px; font-size:12px; letter-spacing:.12em; color:var(--muted);">累计播放 · TOTAL VIEWS</div>
+      </div>
+      <div style="padding:26px clamp(0px,2vw,28px) 34px; border-left:1px solid var(--hair);">
+        <div style="font-weight:700; font-size:clamp(28px,3.6vw,46px); line-height:1;">35</div>
+        <div style="margin-top:10px; font-size:12px; letter-spacing:.12em; color:var(--muted);">座城市 · CITIES</div>
+      </div>
+      <div style="padding:26px clamp(0px,2vw,28px) 34px; border-left:1px solid var(--hair);">
+        <div style="font-weight:700; font-size:clamp(28px,3.6vw,46px); line-height:1;">200+</div>
+        <div style="margin-top:10px; font-size:12px; letter-spacing:.12em; color:var(--muted);">家场馆实地探访 · VENUES CHECKED</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="map" data-screen-label="Map" style="padding:clamp(80px,12vh,160px) clamp(20px,4vw,48px) clamp(48px,7vh,88px);">
+    <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 32px;">
+      <div>
+        <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; letter-spacing:.22em; color:var(--accent); text-transform:uppercase;">01 — 足迹地图 / Field Map</div>
+        <h2 style="margin:14px 0 0; font-family:'Noto Sans SC',sans-serif; font-weight:900; font-size:clamp(36px,5.5vw,68px); line-height:1.1;">全国打卡足迹</h2>
+      </div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; letter-spacing:.14em; color:var(--muted);">35 CITIES · 365 VENUES · UPDATED 2026.07</div>
+    </div>
+
+    <div id="zt-map" style="position:relative; border:1px solid var(--hair); margin-top:clamp(28px,4vh,48px);">
+      <svg viewBox="0 0 1000 710" onClick="{{ clearCity }}" style="display:block; width:100%; height:auto;">
+        <line x1="0" y1="355" x2="1000" y2="355" stroke="var(--hair)" stroke-width="1" stroke-dasharray="2 7"></line>
+        <line x1="500" y1="0" x2="500" y2="710" stroke="var(--hair)" stroke-width="1" stroke-dasharray="2 7"></line>
+        {{ dotMatrix }}
+      </svg>
+      <span style="position:absolute; top:10px; left:12px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:10px; letter-spacing:.14em; color:var(--faint); pointer-events:none;">N 54° · E 73°</span>
+      <span style="position:absolute; bottom:10px; right:12px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:10px; letter-spacing:.14em; color:var(--faint); pointer-events:none;">N 18° · E 135°</span>
+      <sc-for list="{{ cities }}" as="c" hint-placeholder-count="0">
+        <div onMouseEnter="{{ c.show }}" onMouseLeave="{{ c.leave }}" style="position:absolute; left:{{ c.left }}; top:{{ c.top }}; transform:translate(-50%,-50%); z-index:{{ c.z }};">
+          <button onClick="{{ c.show }}" aria-label="{{ c.name }}" style="display:block; width:{{ c.size }}; height:{{ c.size }}; padding:0; border-radius:50%; border:none; background:var(--accent); cursor:pointer; opacity:{{ c.op }}; transform:{{ c.tf }}; transition:transform .55s cubic-bezier(.18,.89,.32,1.3) {{ c.delay }}, opacity .4s ease {{ c.delay }}, box-shadow .2s ease;" style-hover="box-shadow:0 0 0 7px color-mix(in oklab, var(--accent) 16%, transparent);"></button>
+          <sc-if value="{{ c.active }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute; bottom:calc(100% + 12px); left:50%; transform:translateX(-50%); width:176px; background:var(--ink); color:var(--paper); padding:13px 15px; box-shadow:0 14px 36px rgba(10,10,10,.20); pointer-events:none;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+                <span style="font-weight:700; font-size:15px;">{{ c.name }}</span>
+                <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:9.5px; color:var(--accent); letter-spacing:.06em; white-space:nowrap;">{{ c.coords }}</span>
+              </div>
+              <div style="margin-top:8px; font-size:12px; display:flex; justify-content:space-between; align-items:baseline;">
+                <span style="opacity:.6;">已探场馆</span>
+                <span style="font-weight:700; color:var(--accent);">{{ c.count }} 家</span>
+              </div>
+              <span style="position:absolute; bottom:-4px; left:50%; margin-left:-4px; width:8px; height:8px; background:var(--ink); transform:rotate(45deg); display:block;"></span>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; margin-top:14px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; letter-spacing:.1em; color:var(--muted);">
+      <span><span style="color:var(--accent);">●</span> 圆点大小 = 已探场馆数量</span>
+      <span>HOVER / TAP A CITY</span>
+    </div>
+  </section>
+
+  <section id="content" data-screen-label="Videos" style="padding:clamp(80px,12vh,160px) clamp(20px,4vw,48px);">
+    <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 32px;">
+      <div>
+        <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; letter-spacing:.22em; color:var(--accent); text-transform:uppercase;">02 — 内容档案 / The Archive</div>
+        <h2 style="margin:14px 0 0; font-family:'Noto Sans SC',sans-serif; font-weight:900; font-size:clamp(36px,5.5vw,68px); line-height:1.1;">测评与探店</h2>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <sc-for list="{{ tags }}" as="t" hint-placeholder-count="4">
+          <button onClick="{{ t.pick }}" style="font-family:inherit; font-size:13px; letter-spacing:.04em; padding:9px 18px; border-radius:999px; border:1px solid {{ t.bd }}; background:{{ t.bg }}; color:{{ t.fg }}; cursor:pointer; transition:background .2s ease, color .2s ease, border-color .2s ease;">{{ t.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div id="zt-videos" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:clamp(16px,2vw,28px); margin-top:clamp(28px,4vh,48px);">
+      <sc-for list="{{ videos }}" as="v" hint-placeholder-count="6">
+        <a href="{{ v.url }}" target="_blank" rel="noopener" style="text-decoration:none; color:inherit; display:block; border:1px solid var(--hair); opacity:{{ v.op }}; transform:{{ v.tf }}; transition:opacity .5s ease {{ v.delay }}, transform .5s ease {{ v.delay }}, translate .25s ease, box-shadow .25s ease, border-color .25s ease;" style-hover="translate:0 -4px; box-shadow:0 18px 44px rgba(10,10,10,.10); border-color:var(--faint); color:inherit;">
+          <div style="aspect-ratio:16/10; position:relative; background:repeating-linear-gradient(-45deg, var(--hair) 0 1px, transparent 1px 10px); border-bottom:1px solid var(--hair); display:flex; align-items:center; justify-content:center;">
+            <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:10px; letter-spacing:.18em; color:var(--faint);">视频封面 · VIDEO STILL</span>
+            <span style="position:absolute; left:10px; top:10px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:10px; letter-spacing:.1em; background:var(--ink); color:var(--paper); padding:4px 8px;">{{ v.cat }}</span>
+            <span style="position:absolute; right:10px; bottom:10px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:10px; letter-spacing:.1em; background:color-mix(in oklab, var(--paper) 85%, transparent); padding:4px 8px;">{{ v.dur }}</span>
+          </div>
+          <div style="padding:16px 16px 18px; display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:16.5px; font-weight:700; line-height:1.5;">{{ v.title }}</h3>
+            <p style="margin:0; font-size:13px; color:var(--muted); line-height:1.65;">{{ v.hook }}</p>
+            <div style="display:flex; justify-content:space-between; margin-top:6px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; letter-spacing:.06em; color:var(--faint);">
+              <span>{{ v.views }} 播放</span>
+              <span style="color:var(--accent);">观看 ↗</span>
+            </div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="fitx" data-screen-label="FitX" style="background:var(--ink); color:var(--paper); padding:clamp(80px,12vh,160px) clamp(20px,4vw,48px);">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:clamp(36px,6vw,96px); align-items:center; max-width:1280px; margin:0 auto;">
+      <div style="display:flex; flex-direction:column; gap:clamp(20px,3vh,28px); align-items:flex-start;">
+        <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; letter-spacing:.22em; color:var(--accent); text-transform:uppercase;">03 — FitX / 场馆评分系统 · Beta</div>
+        <h2 style="margin:0; font-family:'Noto Sans SC',sans-serif; font-weight:900; font-size:clamp(34px,4.6vw,58px); line-height:1.25;">把测评方法论,<br>做成了软件。</h2>
+        <p style="margin:0; font-size:15.5px; line-height:1.8; color:color-mix(in oklab, var(--paper) 65%, transparent); max-width:44ch;">200+ 家场馆的实地评分,沉淀为一套标准化打分模型。搜索你身边的场馆——先看分,再办卡。</p>
+        <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+          <a href="#" target="_blank" rel="noopener" style="background:var(--accent); color:#FAFAF8; padding:16px 30px; text-decoration:none; font-weight:700; font-size:15px; letter-spacing:.03em; transition:filter .2s ease, translate .2s ease;" style-hover="filter:brightness(1.08); translate:0 -2px; color:#FAFAF8;">Try the Beta →</a>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; letter-spacing:.14em; color:color-mix(in oklab, var(--paper) 45%, transparent);">公测中 · 免费使用</span>
+        </div>
+      </div>
+      <div style="border:1px solid color-mix(in oklab, var(--paper) 18%, transparent); padding:clamp(22px,3vw,34px);">
+        <div style="display:flex; justify-content:space-between; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:10px; letter-spacing:.2em; color:color-mix(in oklab, var(--paper) 45%, transparent);">
+          <span>FITX SCORE REPORT</span>
+          <span>NO. 0147</span>
+        </div>
+        <div style="margin-top:10px; font-size:13px; color:color-mix(in oklab, var(--paper) 70%, transparent);">某连锁健身房 · 北京朝阳门店</div>
+        <div style="display:flex; align-items:baseline; gap:14px; margin:18px 0 26px;">
+          <span style="font-size:clamp(56px,6vw,84px); font-weight:700; line-height:1;">86</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:12px; letter-spacing:.12em; color:var(--accent);">/ 100 · 综合分</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span style="font-size:12px; width:64px; flex:none; color:color-mix(in oklab, var(--paper) 70%, transparent);">器械配置</span>
+            <div style="flex:1; height:3px; background:color-mix(in oklab, var(--paper) 14%, transparent);"><div style="width:92%; height:100%; background:var(--accent);"></div></div>
+            <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; width:24px; text-align:right;">92</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span style="font-size:12px; width:64px; flex:none; color:color-mix(in oklab, var(--paper) 70%, transparent);">卫生维护</span>
+            <div style="flex:1; height:3px; background:color-mix(in oklab, var(--paper) 14%, transparent);"><div style="width:88%; height:100%; background:var(--accent);"></div></div>
+            <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; width:24px; text-align:right;">88</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span style="font-size:12px; width:64px; flex:none; color:color-mix(in oklab, var(--paper) 70%, transparent);">环境动线</span>
+            <div style="flex:1; height:3px; background:color-mix(in oklab, var(--paper) 14%, transparent);"><div style="width:84%; height:100%; background:var(--accent);"></div></div>
+            <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; width:24px; text-align:right;">84</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span style="font-size:12px; width:64px; flex:none; color:color-mix(in oklab, var(--paper) 70%, transparent);">性价比</span>
+            <div style="flex:1; height:3px; background:color-mix(in oklab, var(--paper) 14%, transparent);"><div style="width:81%; height:100%; background:var(--accent);"></div></div>
+            <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; width:24px; text-align:right;">81</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span style="font-size:12px; width:64px; flex:none; color:color-mix(in oklab, var(--paper) 70%, transparent);">教练资质</span>
+            <div style="flex:1; height:3px; background:color-mix(in oklab, var(--paper) 14%, transparent);"><div style="width:76%; height:100%; background:var(--accent);"></div></div>
+            <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; width:24px; text-align:right;">76</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" data-screen-label="About" style="padding:clamp(80px,12vh,160px) clamp(20px,4vw,48px); max-width:960px;">
+    <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; letter-spacing:.22em; color:var(--accent); text-transform:uppercase;">04 — 关于 / The Studio</div>
+    <div style="margin-top:clamp(24px,4vh,40px); display:flex; flex-direction:column; gap:clamp(20px,3vh,28px);">
+      <div style="display:grid; grid-template-columns:44px 1fr; align-items:baseline;">
+        <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; color:var(--faint);">01</span>
+        <p style="margin:0; font-size:clamp(17px,2.2vw,22px); line-height:1.75;">一个人、一台相机、一套评分表——真探堡健是独立运营的健身内容工作室。</p>
+      </div>
+      <div style="display:grid; grid-template-columns:44px 1fr; align-items:baseline;">
+        <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; color:var(--faint);">02</span>
+        <p style="margin:0; font-size:clamp(17px,2.2vw,22px); line-height:1.75;">原则只有三条:实地到场,数据说话,不接场馆推广。</p>
+      </div>
+      <div style="display:grid; grid-template-columns:44px 1fr; align-items:baseline;">
+        <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:11px; color:var(--faint);">03</span>
+        <p style="margin:0; font-size:clamp(17px,2.2vw,22px); line-height:1.75;">线索与合作:<a href="/cdn-cgi/l/email-protection#c5b6b1b0a1acaa85bfada0abb1a4aba7a4aaafaca4abeba6aaa8" style="color:var(--accent); text-decoration-thickness:1px; text-underline-offset:4px;"><span class="__cf_email__" data-cfemail="8be3eae6e9fef9e8e3eee5bab9b8bacbece6eae2e7a5e8e4e6">[email&#160;protected]</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer data-screen-label="Footer" style="border-top:1px solid var(--hair); padding:44px clamp(20px,4vw,48px) 52px; display:flex; flex-wrap:wrap; gap:28px 56px; justify-content:space-between; align-items:baseline;">
+    <div>
+      <div style="font-weight:700; font-size:15px; letter-spacing:.08em;">真探堡健</div>
+      <div style="margin-top:8px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:10px; letter-spacing:.16em; color:var(--faint);">© 2026 gymbur STUDIO</div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:12px 28px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:12px; letter-spacing:.08em;">
+      <a href="#" target="_blank" rel="noopener" style="text-decoration:none; color:var(--muted);">Bilibili ↗</a>
+      <a href="#" target="_blank" rel="noopener" style="text-decoration:none; color:var(--muted);">抖音 ↗</a>
+      <a href="#" target="_blank" rel="noopener" style="text-decoration:none; color:var(--muted);">小红书 ↗</a>
+      <span style="color:var(--faint);">WeChat · zhentanbaojian</span>
+    </div>
+    <p style="margin:0; font-size:14px; color:var(--muted);">以专业为纲，用事实说话</p>
+  </footer>
+</div>
+</x-dc>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#E8380D&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#FF4D2E&quot;,&quot;#E8380D&quot;,&quot;#FF6B00&quot;,&quot;#1F4BFF&quot;],&quot;section&quot;:&quot;Brand&quot;},&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Brand&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mapOn: false, vidsOn: false, city: null, tag: '全部' };
+    this.SX = 16.129; this.SY = 19.67;
+    this.CN = [[73.6,39.4],[74.8,40.5],[76.5,41.0],[79.0,41.8],[80.2,42.2],[80.2,45.1],[82.5,45.5],[83.0,47.2],[85.5,47.0],[85.7,48.4],[87.8,49.2],[90.0,47.9],[90.9,46.6],[93.5,45.0],[95.9,44.3],[97.2,42.8],[99.5,42.6],[101.8,42.5],[104.5,41.9],[105.3,41.6],[107.5,42.4],[109.5,42.5],[111.9,43.7],[113.6,44.7],[116.1,45.7],[117.4,46.6],[119.9,46.7],[119.8,47.7],[119.3,50.1],[120.8,52.6],[122.5,53.5],[126.0,52.8],[127.5,50.2],[130.5,48.9],[133.0,48.1],[134.8,48.4],[134.7,47.7],[133.1,45.1],[131.0,42.9],[130.6,42.4],[129.7,42.4],[128.2,41.4],[126.9,41.8],[124.4,40.1],[122.9,39.6],[121.2,38.8],[120.9,40.2],[119.5,39.9],[117.8,39.0],[118.3,38.1],[119.0,37.6],[120.4,37.8],[122.5,37.4],[121.9,36.9],[120.3,36.1],[119.4,34.7],[120.5,33.4],[120.9,32.6],[121.9,31.5],[121.0,28.8],[119.6,25.7],[118.1,24.4],[116.5,23.3],[114.3,22.5],[113.5,22.1],[111.8,21.6],[110.4,21.4],[108.6,21.7],[107.4,21.6],[106.7,22.8],[105.3,23.3],[103.9,22.5],[102.1,22.4],[101.8,21.1],[100.1,21.4],[99.9,22.0],[98.7,24.1],[97.5,23.9],[98.7,25.8],[98.6,27.5],[97.0,28.3],[95.4,29.0],[94.6,29.3],[92.1,27.8],[89.5,28.1],[88.0,27.9],[85.0,28.6],[82.0,30.3],[80.0,30.7],[78.7,31.5],[78.4,32.5],[79.7,33.0],[78.9,34.2],[78.0,35.5],[76.2,35.8],[75.9,36.7],[74.5,37.0],[74.9,38.5]];
+    this.HAINAN = [[108.6,19.5],[109.2,20.0],[110.1,20.0],[110.7,19.4],[110.4,18.7],[109.5,18.2],[108.7,18.9]];
+    this.TAIWAN = [[121.0,25.3],[121.9,25.0],[121.2,22.9],[120.7,22.5],[120.1,23.1],[120.2,23.8]];
+    this.CITIES = [
+      ['北京',116.4,39.9,38],['上海',121.5,31.2,42],['深圳',114.05,22.55,31],['广州',113.3,23.1,27],
+      ['成都',104.1,30.7,24],['杭州',120.2,30.3,19],['重庆',106.5,29.6,17],['武汉',114.3,30.6,14],
+      ['西安',108.9,34.3,13],['南京',118.8,32.1,12],['长沙',113.0,28.2,11],['郑州',113.6,34.75,9],
+      ['青岛',120.4,36.1,9],['苏州',120.6,31.3,8],['厦门',118.1,24.5,7],['天津',117.2,39.1,7],
+      ['昆明',102.7,25.0,6],['沈阳',123.4,41.8,6],['济南',117.0,36.65,6],['哈尔滨',126.6,45.75,5],
+      ['大连',121.6,38.9,5],['合肥',117.3,31.9,5],['福州',119.3,26.1,5],['贵阳',106.6,26.6,4],
+      ['兰州',103.8,36.05,4],['南宁',108.3,22.8,4],['太原',112.5,37.9,4],['石家庄',114.5,38.05,4],
+      ['南昌',115.9,28.7,4],['乌鲁木齐',87.6,43.8,3],['三亚',109.5,18.3,3],['呼和浩特',111.7,40.8,3],
+      ['拉萨',91.1,29.65,2],['西宁',101.8,36.6,2],['银川',106.2,38.5,2]
+    ];
+    this.VIDEOS = [
+      { title: '连锁健身房史密斯机横评:12 台实测', hook: '轨道间隙从 0.2mm 到 1.8mm,差距在哪里', cat: '器械测评', dur: '18:24', views: '286万', url: '#' },
+      { title: '北京 24h 健身房深夜暗访', hook: '凌晨三点,器械维护的真相', cat: '场馆探店', dur: '21:07', views: '412万', url: '#' },
+      { title: '成都社区健身房,90 天倒闭之谜', hook: '从签约到跑路的完整时间线', cat: '场馆探店', dur: '24:53', views: '368万', url: '#' },
+      { title: '硬拉护腰真的护腰吗?', hook: '肌电数据给出的答案', cat: '训练科学', dur: '15:02', views: '214万', url: '#' },
+      { title: '跑步机减震系统拆解', hook: '三块钱的垫片,和三千块的悬架', cat: '器械测评', dur: '16:18', views: '190万', url: '#' },
+      { title: '上海高端私教工作室横评', hook: '每小时 800 元,买到了什么', cat: '场馆探店', dur: '19:36', views: '257万', url: '#' },
+      { title: '龙门架钢索寿命,该多久换一次', hook: '我们拆了三根报废钢索', cat: '器械测评', dur: '12:41', views: '173万', url: '#' },
+      { title: '力量训练频率:每周几练才科学', hook: '42 篇文献的统计结论', cat: '训练科学', dur: '13:45', views: '168万', url: '#' }
+    ];
+    this.dotEl = this.buildDots();
+  }
+
+  buildDots() {
+    const polys = [this.CN, this.HAINAN, this.TAIWAN];
+    const pip = (x, y, poly) => {
+      let c = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c;
+      }
+      return c;
+    };
+    const dots = [];
+    for (let gx = 7; gx < 1000; gx += 12.5) {
+      for (let gy = 7; gy < 710; gy += 12.5) {
+        const lng = gx / this.SX + 73, lat = 54 - gy / this.SY;
+        if (polys.some(p => pip(lng, lat, p))) {
+          dots.push(React.createElement('circle', { key: gx + '-' + gy, cx: gx, cy: gy, r: 2.1, fill: 'var(--ink)', opacity: 0.16 }));
+        }
+      }
+    }
+    return React.createElement('g', null, dots);
+  }
+
+  applyVars() {
+    const d = !!this.props.dark, s = document.documentElement.style;
+    s.setProperty('--accent', this.props.accent || '#FF4D2E');
+    s.setProperty('--paper', d ? '#0C0C0B' : '#FAFAF8');
+    s.setProperty('--ink', d ? '#F5F5F2' : '#0A0A0A');
+    s.setProperty('--muted', d ? 'rgba(245,245,242,.6)' : 'rgba(10,10,10,.55)');
+    s.setProperty('--faint', d ? 'rgba(245,245,242,.38)' : 'rgba(10,10,10,.34)');
+    s.setProperty('--hair', d ? 'rgba(245,245,242,.15)' : 'rgba(10,10,10,.12)');
+  }
+
+  checkReveal() {
+    const vh = window.innerHeight || 800;
+    const upd = {};
+    if (!this.state.mapOn) {
+      const m = document.getElementById('zt-map');
+      if (m) { const r = m.getBoundingClientRect(); if (r.top < vh * 0.85 && r.bottom > 0) upd.mapOn = true; }
+    }
+    if (!this.state.vidsOn) {
+      const v = document.getElementById('zt-videos');
+      if (v) { const r = v.getBoundingClientRect(); if (r.top < vh * 0.9 && r.bottom > 0) upd.vidsOn = true; }
+    }
+    if (Object.keys(upd).length) this.setState(upd);
+    if (this.state.mapOn && this.state.vidsOn && this.onScroll) {
+      window.removeEventListener('scroll', this.onScroll);
+      window.removeEventListener('resize', this.onScroll);
+      this.onScroll = null;
+    }
+  }
+
+  componentDidMount() {
+    this.applyVars();
+    this.onScroll = () => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => { this.raf = null; this.checkReveal(); });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    // Elements may not exist yet while the template streams — retry initial check.
+    let tries = 0;
+    const tick = () => {
+      this.checkReveal();
+      if (++tries < 40 && (!this.state.mapOn || !this.state.vidsOn)) this.revealTimer = setTimeout(tick, 250);
+    };
+    tick();
+  }
+
+  componentDidUpdate(p) {
+    if (p.accent !== this.props.accent || p.dark !== this.props.dark) this.applyVars();
+  }
+
+  componentWillUnmount() {
+    if (this.onScroll) {
+      window.removeEventListener('scroll', this.onScroll);
+      window.removeEventListener('resize', this.onScroll);
+    }
+    if (this.revealTimer) clearTimeout(this.revealTimer);
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+
+  renderVals() {
+    const { mapOn, vidsOn, city, tag } = this.state;
+    const cities = this.CITIES.map((c, i) => {
+      const x = (c[1] - 73) * this.SX, y = (54 - c[2]) * this.SY;
+      const d = Math.round(7 + Math.sqrt(c[3]) * 2.6);
+      return {
+        name: c[0], count: String(c[3]),
+        left: (x / 10).toFixed(2) + '%', top: (y / 7.1).toFixed(2) + '%',
+        size: d + 'px', delay: (i * 40) + 'ms',
+        op: mapOn ? 1 : 0,
+        tf: mapOn ? 'translateY(0) scale(1)' : 'translateY(-20px) scale(.2)',
+        z: city === c[0] ? 60 : 10,
+        active: city === c[0],
+        coords: 'N ' + c[2].toFixed(1) + '° E ' + c[1].toFixed(1) + '°',
+        show: () => this.setState({ city: c[0] }),
+        leave: () => this.setState(s => s.city === c[0] ? { city: null } : null)
+      };
+    });
+    const tags = ['全部', '器械测评', '场馆探店', '训练科学'].map(t => ({
+      label: t,
+      bg: t === tag ? 'var(--ink)' : 'transparent',
+      fg: t === tag ? 'var(--paper)' : 'var(--muted)',
+      bd: t === tag ? 'var(--ink)' : 'var(--hair)',
+      pick: () => this.setState({ tag: t })
+    }));
+    const videos = this.VIDEOS.filter(v => tag === '全部' || v.cat === tag).map((v, i) => Object.assign({}, v, {
+      op: vidsOn ? 1 : 0,
+      tf: vidsOn ? 'translateY(0)' : 'translateY(24px)',
+      delay: (i * 70) + 'ms'
+    }));
+    return {
+      cities, tags, videos,
+      dotMatrix: this.dotEl,
+      clearCity: () => this.setState({ city: null })
+    };
+  }
+}
+</script>
+</body>
+</html>
